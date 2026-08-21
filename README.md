@@ -1,5 +1,7 @@
 # agent-mesh-gateway
 
+![Architecture banner](banner.svg)
+
 A gateway for heterogeneous agent fleets, written in Go with the standard
 library only. It exposes an OpenAI-compatible `/v1/chat/completions` front
 end (JSON and SSE streaming), routes each request to the best backend agent

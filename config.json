@@ -1,0 +1,40 @@
+{
+  "listen": ":8080",
+  "default_agent": "general",
+  "request_timeout_seconds": 30,
+  "cache": { "size": 256, "ttl_seconds": 120 },
+  "breaker": { "failure_threshold": 3, "cooldown_seconds": 15 },
+  "agents": [
+    {
+      "name": "coder",
+      "endpoint": "builtin:coder",
+      "capabilities": ["code", "golang", "go", "python", "function", "bug", "debug", "compile", "refactor", "program", "implement"],
+      "cost": 2.0,
+      "priority": 5,
+      "fallbacks": ["general"]
+    },
+    {
+      "name": "summarizer",
+      "endpoint": "builtin:summarizer",
+      "capabilities": ["summarize", "summary", "tldr", "condense", "shorten", "article", "abstract", "recap"],
+      "cost": 1.0,
+      "priority": 5,
+      "fallbacks": ["general"]
+    },
+    {
+      "name": "research",
+      "endpoint": "builtin:down",
+      "capabilities": ["research", "search", "facts", "sources", "citations", "investigate"],
+      "cost": 3.0,
+      "priority": 4,
+      "fallbacks": ["general"]
+    },
+    {
+      "name": "general",
+      "endpoint": "builtin:general",
+      "capabilities": ["chat", "question", "help", "explain"],
+      "cost": 1.0,
+      "priority": 1
+    }
+  ]
+}
